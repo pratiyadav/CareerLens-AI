@@ -9,13 +9,18 @@ from pydantic import BaseModel, Field, ConfigDict
 import httpx
 
 load_dotenv()
+PUBLIC_DEMO = os.getenv("PUBLIC_DEMO") == "1"
+if PUBLIC_DEMO:
+    os.environ["EMBEDDINGS"] = "0"
+    os.environ.pop("DATA_DIR", None)
 import engine as e
 
 app = FastAPI(title="CareerLens AI")
-app.add_middleware(
-    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
-)
-DB = os.getenv("DATABASE_URL")
+hosts = ["localhost", "127.0.0.1", "testserver"]
+if PUBLIC_DEMO and os.getenv("RENDER_EXTERNAL_HOSTNAME"):
+    hosts.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
+DB = None if PUBLIC_DEMO else os.getenv("DATABASE_URL")
 
 
 @contextmanager
@@ -42,6 +47,12 @@ def query(sql, params=()):
 query(
     "CREATE TABLE IF NOT EXISTS events (visitor TEXT, action TEXT, company TEXT, created TIMESTAMP DEFAULT CURRENT_TIMESTAMP)"
 )
+
+
+# Bound the transient public demo history. Local research databases are unchanged.
+if PUBLIC_DEMO:
+    query("""CREATE TRIGGER IF NOT EXISTS trim_demo AFTER INSERT ON events
+             BEGIN DELETE FROM events WHERE rowid <= NEW.rowid - 1000; END""")
 
 
 class Request(BaseModel):
@@ -72,7 +83,8 @@ def health():
     return dict(
         ready=query("SELECT 1") == [(1,)],
         database="PostgreSQL" if DB else "SQLite",
-        gemini=bool(os.getenv("GEMINI_API_KEY")),
+        public_demo=PUBLIC_DEMO,
+        gemini=not PUBLIC_DEMO and bool(os.getenv("GEMINI_API_KEY")),
         matching="MiniLM" if e.model else "TF-IDF",
         dataset="Synthetic demo" if e.DATA == e.ROOT else "Custom data",
         reviews=len(e.reviews),
@@ -134,7 +146,7 @@ def ask(x: Question):
         else "These accounts may reflect individual teams."
     )
     mode = "Local search"
-    if x.gemini:
+    if x.gemini and not PUBLIC_DEMO:
         try:
             model = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
             evidence = {r["id"]: e.sources[r["id"]]["text"] for r in hits}

@@ -288,7 +288,7 @@ function Analytics() {
         </tbody>
       </table>
       <p>
-        Anonymous browser IDs are stored locally. Counts can include repeat
+        Random browser IDs are recorded with events. Counts can include repeat
         tests. No profile or question text is logged to this database.
       </p>
     </section>
@@ -401,6 +401,12 @@ function App() {
         </nav>
       </header>
       <main>
+        {health.public_demo && (
+          <p role="note">
+            Public demo · TF-IDF matching and review search. Enter sample skills
+            only. Activity counts include other visitors and reset on restart.
+          </p>
+        )}
         <div className="row title">
           <div>
             <small className="eyebrow">CAREER WORKSPACE</small>

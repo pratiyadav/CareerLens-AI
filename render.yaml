@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: careerlens-ai-pratiyadav
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: LOCAL_DB
+        value: /tmp/careerlens-demo.db
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
