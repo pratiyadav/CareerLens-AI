@@ -1,0 +1,8 @@
+[
+ {"id":"orbit","name":"Orbit Labs","role":"Machine Learning Intern","location":"Tokyo","skills":["Python","SQL","scikit-learn","Docker"],"description":"Build ranking models and evaluate search quality with product engineers."},
+ {"id":"fern","name":"Fern Studio","role":"AI Product Intern","location":"Remote","skills":["SQL","Figma","Python","User research"],"description":"Interview students, prototype an AI assistant and measure activation."},
+ {"id":"tide","name":"Tide Systems","role":"Cloud Engineering Intern","location":"Singapore","skills":["AWS","Docker","Linux","Terraform"],"description":"Automate deployments and monitor distributed services with regional teams."},
+ {"id":"prism","name":"Prism Works","role":"Full Stack Intern","location":"Tokyo","skills":["React","TypeScript","SQL","Python"],"description":"Ship accessible web dashboards and APIs for hiring teams."},
+ {"id":"arc","name":"Arc Analytics","role":"Data Engineering Intern","location":"Bengaluru","skills":["Python","SQL","Spark","Airflow"],"description":"Design reliable data pipelines and investigate data quality issues."},
+ {"id":"pine","name":"Pine Research","role":"NLP Research Intern","location":"Kyoto","skills":["PyTorch","Python","NLP","Git"],"description":"Evaluate multilingual embeddings and train text classifiers."}
+]
