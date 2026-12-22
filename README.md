@@ -1,22 +1,60 @@
 # CareerLens AI
 
-**Compare internships, change your priorities, and check the reviews behind each score.**
+[![Live demo](https://img.shields.io/badge/Live_demo-Open_CareerLens-00675F?style=for-the-badge)](https://careerlens-ai-pratiyadav.onrender.com/)
 
-A student choosing between two internships might value mentorship more than a perfect skills match. CareerLens lets them explore that trade-off, see where reviewers disagree, and save a shortlist they can explain.
+**Which internship would you choose if the best skills match also had mixed reviews about working hours?** CareerLens lets students compare up to three internships, adjust five priorities and read the reviews behind each score.
 
-[Quick start](#quick-start) · [Product case study](#product-case-study) · [Architecture](#architecture) · [Screenshots](#screenshots) · [Pilot plan](docs/Pilot.md)
+[Try the demo](https://careerlens-ai-pratiyadav.onrender.com/) · [Research](#research) · [Ranking experiment](#ranking-experiment) · [Roadmap](#roadmap) · [Run locally](#quick-start) · [Architecture](#architecture) · [Screenshots](#screenshots)
 
-![CareerLens dashboard with internship rankings and adjustable priorities](docs/screenshots/01-dashboard.png)
+![CareerLens dashboard showing internship rankings and adjustable priorities](docs/screenshots/01-dashboard.png)
 
-**Self-directed HR-tech prototype by Pratibha Yadav.** The demo uses six fictional companies and 32 synthetic English reviews. All examples and dashboard events are demonstrations. No employer data or student outcomes are claimed.
+An independent HR-tech project by **Pratibha Yadav**. The public demo uses TF-IDF and local review search across six fictional employers and 32 synthetic English reviews. MiniLM and Gemini are optional in the local build.
 
 ## Product case study
 
-### What happens when a high score hides disagreement?
+### What does a 50 mean?
 
-Orbit Labs has a work-life balance score of **50/100**. One reviewer describes stressful hours before launches. Another praises the flexible hours on their team. A student seeing only the average could miss the most useful question to ask a recruiter: *How does this particular team handle release weeks?*
+At Orbit Labs, a review describes long hours before releases (R003). Another describes flexible hours on the search team (R005). Both experiences could be accurate. The work-life balance score is **50/100**, and the most useful follow-up might be *How does this team handle release weeks?*
 
-CareerLens shows both accounts. It also distinguishes mixed evidence from missing evidence. For example, Arc Analytics has no reviews about global exposure, so the comparison shows a dash for that criterion.
+At Arc Analytics, **no review mentions global exposure**. The interface shows a dash, but the ranking engine assigns the same 50 points. I tested how much that choice matters before deciding what to change.
+
+## Research
+
+I compared **ONE CAREER, Mynavi, Rikunabi, OpenWork and Wantedly** across discovery, employer comparison, review evidence and follow-up. ONE CAREER already provides review summaries and company comparisons. OpenWork surfaces advantages and concerns. I focused CareerLens on a narrower question. Can a student see when a missing fact could change their choice?
+
+| Finding | Product decision |
+|---|---|
+| In Career-tasu’s June 2026 survey, 29.8% of offer recipients continued searching while holding an offer. | Test the comparison flow with students who already have plausible options. See [market research, p. 3](docs/Japanese-HR-Tech-Market-Research.pdf#page=3). |
+| In the supplied survey data, 11 of 12 records reported conflicting reviews at least sometimes. Only 3 listed them as the biggest difficulty. | Keep the comparison concise and let students open both sides of a mixed rating on demand. |
+| Career growth appeared in 5 of 12 records. Mentorship and technical learning appeared in 4 each. | Let students adjust priorities independently and explain which change moved a role ahead. |
+| Of 9 records indicating definite or possible interest in Japan, 7 cited language barriers or visa uncertainty. | Propose separate fields for working language, interview language and sponsorship, with a source or an explicit unknown. |
+
+The 12 records also yield a mean confidence rating of **2.75/5**. Recruitment, collection dates and sampling methods are undocumented. These counts describe the supplied data only. They cannot establish the app’s effect on students.
+
+### Research documents
+
+| Document | What it covers |
+|---|---|
+| [Japanese HR-tech market research](docs/Japanese-HR-Tech-Market-Research.pdf) | Graduate hiring timelines, international applicants and employer disclosures |
+| [Competitor analysis](docs/Competitor-Analysis.pdf) | Five platforms, their business models and comparison features |
+| [User research report](docs/User-Research-Report.pdf) | Survey distributions, cross-tabs and research limitations |
+| [User personas](docs/User-Personas.pdf) | Three composite profiles for testing design choices |
+| [Product validation report](docs/Product-Validation-Report.pdf) | Completed ranking check and proposed usability study |
+| [Product roadmap](docs/Product-Roadmap.pdf) | Six-week plan, release criteria and partner experiment |
+
+## Ranking experiment
+
+**The leading role changed in 13 of 121 settings** when I excluded missing scores and redistributed their weights across the observed criteria. In all 13 cases, the top match switched from Orbit Labs to Arc Analytics.
+
+| Current rule | Exclude missing scores | Settings |
+|---|---|---:|
+| Orbit Labs | Orbit Labs | 100 |
+| Orbit Labs | Arc Analytics | 13 |
+| Arc Analytics | Arc Analytics | 8 |
+
+I used the TF-IDF profile `Python, SQL, Docker, React` and compared Orbit, Arc and Fern. I held skill fit at 8, learning at 8 and mentorship at 7. For both work-life balance and global exposure, I tested every integer weight from 0 through 10. Each role’s score was rounded to one decimal before comparing leaders.
+
+This measures the sensitivity of one shortlist to a scoring rule. It gives no estimate of the share of students who would change their decision. [Reproduction details](docs/Product-Validation-Report.pdf#page=2) · [Ranking code](engine.py)
 
 ### A decision you can reproduce
 
@@ -41,13 +79,23 @@ These are observed demo scores. MiniLM can produce different values. The example
 | What if reviewers disagree? | Show positive and negative excerpts together with the review count. | Different teams can have different experiences. |
 | What should I revisit? | Save roles in the browser and print a comparison. | Bookmarks are local to that browser and origin. |
 
-### How I would evaluate it
+## Roadmap
 
-**Hypothesis:** Students using the evidence view can explain a trade-off faster without making more unsupported claims.
+| Proposed phase | Change | Check |
+|---|---|---|
+| Weeks 1–2 | Explain how missing evidence affects the score. | Students can distinguish disagreement from no reviews. |
+| Weeks 3–4 | Preserve the previous ranking and the reason a student saved a role. | Students can explain which priority changed their choice. |
+| Weeks 5–6 | Add dated employer sources for language and sponsorship. | Every condition has a source or is marked unknown. |
 
-The proposed pilot compares a plain review list with the prototype on matched tasks. Rotate task order and measure completion time, evidence accuracy and whether participants can identify a limitation. The initial target is a **20% reduction in median paired task time** among students who complete both tasks. Report failures separately.
+### Proposed pilot
 
-The dashboard tracks how many browser profiles save a role at or after their first comparison, divided by all profiles that compared roles. This is an engagement signal. A student can also make a good decision by rejecting both options. Demo activity, including manual API tests, must be separated from pilot data.
+Ask 12 adult volunteers to choose between two roles using a plain review list and a different pair using CareerLens. Rotate presentation order and role pairs. Give each task four minutes. A successful decision includes a choice, a trade-off, a relevant citation and an unresolved question.
+
+- **Decision quality** — Aim for at least 9 of 12 successful app tasks and more successes than with the plain list.
+- **Speed** — Target a median 20% time saving among successful pairs. Report failures and timeouts separately.
+- **Accuracy** — Check factual claims against the excerpts and investigate high-confidence errors.
+
+The dashboard tracks the share of comparing browser profiles that save a role at or after their first comparison. Demo traffic and developer tests can inflate this figure. A future partner study could measure verified role-specific enquiries within seven days. No user impact or business lift has been measured.
 
 [Product brief](docs/Product.md) · [Interview and usability guide](docs/Pilot.md) · [Blank pilot log](docs/pilot.csv)
 
@@ -133,7 +181,7 @@ For the lighter Docker baseline, use `docker compose up -d --build --wait` witho
 
 Use the local `.env` file created by the launcher or configuration script. Set `GEMINI_API_KEY` and a `GEMINI_MODEL` available to your account. Restart the launcher or rerun the Docker startup commands. A true Gemini health flag means a key is configured. Confirm a live answer through **View evidence** by enabling the Gemini checkbox and asking about work-life balance.
 
-The question and retrieved review text are sent to Google only when the option is selected. API usage may incur charges. Keep secrets and private research out of Git. The project is designed for local use and has no public authentication or per-user access controls.
+The question and retrieved review text are sent to Google only when the option is selected. API usage may incur charges. Keep secrets and private research out of Git. Keep the public deployment in demo mode. The local configuration has no per-user access controls.
 
 ## Engineering and tests
 
