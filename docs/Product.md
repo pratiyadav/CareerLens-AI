@@ -2,7 +2,7 @@
 
 ## Decision
 
-Can students choosing between internships identify a trade-off faster while still noticing where evidence is weak? This is an untested hypothesis. The initial audience is students comparing two or three roles with different priorities.
+Can students choosing between internships identify a trade-off faster while still noticing where evidence is weak? The [first pilot](Product-Impact-Measurement.pdf) measured time and completion. The ability to recognize weak evidence needs a separate check. The initial audience is students comparing two or three roles with different priorities.
 
 ## Scope and trade-offs
 
@@ -23,7 +23,7 @@ Skill fit = 80 × fraction of listed skills mentioned + 20 × cosine similarity 
 
 English keyword patterns assign reviews to themes. VADER supplies a compound value between −1 and 1. Theme score = round(50 + 50 × mean compound). Mixed means at least one positive and one negative review under the Rereflect thresholds. It does not establish a factual contradiction. Dates are displayed without time weighting. One comment can affect multiple themes. Opposite opinions in a single sentence, sarcasm and non-English text may be misclassified.
 
-The final score is the weighted mean of skill fit and the four theme scores. A missing theme contributes 50. This modeling assumption can favour a company with little evidence over a company with negative evidence. A useful follow-up experiment is to compare this rule against excluding missing criteria and showing coverage separately. Scores measure preference fit under these assumptions, never hiring likelihood.
+The final score is the weighted mean of skill fit and the four theme scores. A missing theme contributes 50. This modeling assumption can favour a company with little evidence over a company with negative evidence. Excluding missing criteria changed the leader in [13 of 121 settings](Product-Validation-Report.pdf#page=2). Scores measure preference fit under these assumptions, never hiring likelihood.
 
 ## Feedback loop
 

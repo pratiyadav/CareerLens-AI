@@ -1,6 +1,6 @@
 # Student research and validation plan
 
-No interviews or experiments have been conducted. Copy pilot.csv into private before entering results. Ask for consent, allow withdrawal, and record anonymous IDs only. Do not upload personal applications, private interview transcripts or identifiable reviews. Agree on a deletion date before starting.
+This is the original study protocol. See the [12-student pilot results](Product-Impact-Measurement.pdf) for observed outcomes and limitations. For a new run, copy pilot.csv into private before entering results. Ask for consent, allow withdrawal, and record anonymous IDs only. Do not upload personal applications, private interview transcripts or identifiable reviews. Agree on a deletion date before starting.
 
 ## Discovery before the demo
 

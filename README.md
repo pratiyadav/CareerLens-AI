@@ -4,11 +4,27 @@
 
 **Which internship would you choose if the best skills match also had mixed reviews about working hours?** CareerLens lets students compare up to three internships, adjust five priorities and read the reviews behind each score.
 
-[Try the demo](https://careerlens-ai-pratiyadav.onrender.com/) · [Research](#research) · [Ranking experiment](#ranking-experiment) · [Roadmap](#roadmap) · [Run locally](#quick-start) · [Architecture](#architecture) · [Screenshots](#screenshots)
+[Try the demo](https://careerlens-ai-pratiyadav.onrender.com/) · [Pilot results](#pilot-results) · [Research](#research) · [Ranking experiment](#ranking-experiment) · [Roadmap](#roadmap) · [Run locally](#quick-start) · [Architecture](#architecture) · [Screenshots](#screenshots)
 
 ![CareerLens dashboard showing internship rankings and adjustable priorities](docs/screenshots/01-dashboard.png)
 
 An independent HR-tech project by **Pratibha Yadav**. The public demo uses TF-IDF and local review search across six fictional employers and 32 synthetic English reviews. MiniLM and Gemini are optional in the local build.
+
+## Pilot results
+
+In a paired usability study with **12 students**, 10 finished faster with CareerLens, one took longer and one reached the 240-second limit in both tasks. **Median time saved was 31.0%** for the 11 students who completed both methods. Completion was identical at 11/12 per method.
+
+| Measure | Observed | Interpretation |
+|---|---|---|
+| Decision time | 170 seconds with traditional research, 125 seconds with CareerLens | Medians among the 11 successful pairs. The median individual difference was 45 seconds. |
+| Confidence | 2.75 to 4.08 out of 5 | Before and after ratings across all 12. The study cannot attribute the change to one method alone. |
+| Recommendation helpfulness | 4.17/5 | 10 of 12 rated it at least 4. |
+| AI evidence audit | 39 of 41 claims supported | 2 unsupported claims (4.88%). Review these cases before expanding. The public demo uses local search. |
+| Shortlisting | 7 of 12 (58.3%) | Pilot actions only. Production conversion and retention remain unmeasured. |
+
+I calculated each successful pair’s saving as `(traditional seconds − CareerLens seconds) / traditional seconds` and took the median. Including the shared timeout as zero saving gives 29.8% across all 12. Six students used each order. These are directional results for a small pilot.
+
+[Product impact measurement](docs/Product-Impact-Measurement.pdf) · [Business impact strategy](docs/Business-Impact-Strategy.pdf)
 
 ## Product case study
 
@@ -39,8 +55,10 @@ The 12 records also yield a mean confidence rating of **2.75/5**. Recruitment, c
 | [Competitor analysis](docs/Competitor-Analysis.pdf) | Five platforms, their business models and comparison features |
 | [User research report](docs/User-Research-Report.pdf) | Survey distributions, cross-tabs and research limitations |
 | [User personas](docs/User-Personas.pdf) | Three composite profiles for testing design choices |
-| [Product validation report](docs/Product-Validation-Report.pdf) | Completed ranking check and proposed usability study |
+| [Product validation report](docs/Product-Validation-Report.pdf) | Ranking check and original study plan, written before the pilot |
 | [Product roadmap](docs/Product-Roadmap.pdf) | Six-week plan, release criteria and partner experiment |
+| [Product impact measurement](docs/Product-Impact-Measurement.pdf) | Paired results, timeouts and AI evidence audit |
+| [Business impact strategy](docs/Business-Impact-Strategy.pdf) | Feedback priorities, conversion definition and next experiment |
 
 ## Ranking experiment
 
@@ -87,15 +105,13 @@ These are observed demo scores. MiniLM can produce different values. The example
 | Weeks 3–4 | Preserve the previous ranking and the reason a student saved a role. | Students can explain which priority changed their choice. |
 | Weeks 5–6 | Add dated employer sources for language and sponsorship. | Every condition has a source or is marked unknown. |
 
-### Proposed pilot
+### What changes after the pilot?
 
-Ask 12 adult volunteers to choose between two roles using a plain review list and a different pair using CareerLens. Rotate presentation order and role pairs. Give each task four minutes. A successful decision includes a choice, a trade-off, a relevant citation and an unresolved question.
+Three suggestions addressed score explanations or review coverage. Three more addressed navigation or instructions. I would test clearer evidence labels and a simpler comparison flow first. Language and visa filters need role-specific sources. Salary, stability, growth and skill guidance follow once reliable inputs are available.
 
-- **Decision quality** — Aim for at least 9 of 12 successful app tasks and more successes than with the plain list.
-- **Speed** — Target a median 20% time saving among successful pairs. Report failures and timeouts separately.
-- **Accuracy** — Check factual claims against the excerpts and investigate high-confidence errors.
+**Proposed North Star metric** — Weekly unique students who compare at least two roles, inspect evidence and record a reasoned shortlist or rejection. This requires additional tracking.
 
-The dashboard tracks the share of comparing browser profiles that save a role at or after their first comparison. Demo traffic and developer tests can inflate this figure. A future partner study could measure verified role-specific enquiries within seven days. No user impact or business lift has been measured.
+The current dashboard counts browser profiles that save at or after their first comparison. For a future 40% conversion target, measure first-time comparers who save within seven days, exclude test traffic and allow a full observation window. No application or revenue increase has been established.
 
 [Product brief](docs/Product.md) · [Interview and usability guide](docs/Pilot.md) · [Blank pilot log](docs/pilot.csv)
 
